@@ -113,11 +113,11 @@ We may generalise later for convenience:
      (App (substitute x F op) (substitute x F arg))]
     [(Abs v body)
      (if (equal? x v)
-         (Abs x body)
+         (Abs v body)
          (if (set-member? (free-vars F) v)
              (let ([vv (fresh! v)])
                (Abs vv
-                    (substitute x F (substitute vv v body))))
+                    (substitute x F (substitute v vv body))))
              (Abs v (substitute x F body))))]))
 
 ;; eval/step : Term? -> (or/c Term? #f)
